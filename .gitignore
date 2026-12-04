@@ -1,0 +1,16 @@
+# e2 studio build products and local workspace state
+/ReleaseBin/
+/.metadata/
+/.settings/language.settings.xml
+
+# macOS Finder metadata
+.DS_Store
+
+# Generated from the pinned upstream TLS release
+/vendor/mbedtls-*/
+/vendor/tmp*/
+
+# GR-SAKURA SDK and import scratch space
+/arduino/
+/.sakura-sdk-*/
+/sakura-sketch-v223a-e2v7.zip
