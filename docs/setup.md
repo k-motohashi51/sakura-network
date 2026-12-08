@@ -29,7 +29,7 @@ python3 tools/prepare_board.py ~/Downloads/sakura-sketch-v223a-e2v7.zip
 make
 ```
 
-ルートの `make` は既存の e² studio ビルドを実行し、同じビルドの `build/sketch.bin`、`build/sketch.elf`、`build/sketch.map` を用意します。station からは `./sakura build sakura-network` または Web IDE の Build を使えます。
+ルートの `make` は既存の e² studio ビルドを実行し、同じビルドの `build/sketch.bin`、`build/sketch.elf`、`build/sketch.map` を用意します。Web IDE では `sakura-network` を選んで Build を押します。
 
 e2 studioでビルドする場合：
 
