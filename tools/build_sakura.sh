@@ -21,18 +21,24 @@ if [[ -f "$project_dir/ReleaseBin/makefile" ]]; then
     build_action=-cleanBuild
 fi
 
-firmware="$project_dir/ReleaseBin/sakura-network.bin"
+release="$project_dir/ReleaseBin/sakura-network"
 log="$workspace/build.log"
 echo "Building sakura-network/ReleaseBin..."
 if ! "$launcher" -nosplash --launcher.suppressErrors -consolelog \
     -application org.eclipse.cdt.managedbuilder.core.headlessbuild \
     -data "$workspace" -import "$project_dir" "$build_action" sakura-network/ReleaseBin \
-    >"$log" 2>&1 || [[ ! -s "$firmware" || ! "$firmware" -nt "$workspace/build-start" ]]; then
+    >"$log" 2>&1 || ! grep -Eq 'Build Finished\.[[:space:]]+0 errors([,[:space:]]|$)' "$log"; then
     # The generated makefile may echo environment assignments during clean.
     awk '!/^[[:space:]]*[[:alpha:]_][[:alnum:]_]*=/' "$log" >&2
-    echo "ReleaseBin failed to produce a new firmware image." >&2
     exit 1
 fi
+for ext in bin elf map; do
+    artifact="$release.$ext"
+    if [[ ! -s "$artifact" || ! "$artifact" -nt "$workspace/build-start" ]]; then
+        echo "ReleaseBin did not produce a new $artifact" >&2
+        exit 1
+    fi
+done
 awk '/[*][*][*][*] Build of configuration / { building = 1 }
      building && (/warning:/ || /Build Finished\./) { print }' "$log"
-echo "Firmware: $firmware"
+echo "Firmware: $release.bin"

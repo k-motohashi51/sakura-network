@@ -1,5 +1,6 @@
 # e2 studio build products and local workspace state
 /ReleaseBin/
+/build/
 /.metadata/
 /.settings/language.settings.xml
 

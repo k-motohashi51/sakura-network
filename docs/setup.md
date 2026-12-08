@@ -26,8 +26,10 @@ python3 tools/prepare_board.py ~/Downloads/sakura-sketch-v223a-e2v7.zip
 ターミナルでビルドする場合：
 
 ```sh
-./tools/build_sakura.sh
+make
 ```
+
+ルートの `make` は既存の e² studio ビルドを実行し、同じビルドの `build/sketch.bin`、`build/sketch.elf`、`build/sketch.map` を用意します。station からは `./sakura build sakura-network` または Web IDE の Build を使えます。
 
 e2 studioでビルドする場合：
 
@@ -47,6 +49,8 @@ cp -X ReleaseBin/sakura-network.bin /Volumes/GR-SAKURA/sketch.bin
 書き込み後、ファームウェアが起動したら、Macのシリアルモニターで基板の `/dev/cu.usbmodem…` を115200 baudで開きます。
 
 `PING` を入力してEnterを押し、基板から `PONG` が返ることを確認します。
+
+station の Web IDE では、RESET 後に Board の Refresh で Bootloader を確認し、Build & Flash を押します。起動確認の PING は送信可能なシリアル端末で行います。
 
 ### 5. 乱数の登録
 
