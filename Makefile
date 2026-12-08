@@ -1,4 +1,4 @@
-.PHONY: all test
+.PHONY: all test clean
 
 all:
 	@rm -f build/sketch.bin
@@ -13,3 +13,6 @@ all:
 
 test:
 	@set -e; for suite in tests/test_*.sh; do bash "$$suite"; done
+
+clean:
+	rm -rf build ReleaseBin
