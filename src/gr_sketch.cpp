@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include <rx63n/reboot.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -172,6 +173,8 @@ void dispatch(char *command, bool invalid)
         changeCredentials(nullptr);
     } else if (strcmp(command, "PING") == 0) {
         Serial.println("PONG");
+    } else if (strcmp(command, "REBOOT_FIRMWARE") == 0) {
+        system_reboot(REBOOT_FIRMWARE);
     } else if (strcmp(command, "RUN") == 0) {
         startNetworkCheck(Check::portalPage);
     } else if (strcmp(command, "LOGIN") == 0) {

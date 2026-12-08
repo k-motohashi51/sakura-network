@@ -34,6 +34,7 @@
 
 | 条件・操作 | 実機で確認した結果 |
 | --- | --- |
+| network の Runtime から Web IDE の Build & Flash で network 自身を更新 | 赤い RESET を押さずに同じ USB ポートで書き込みと Runtime への復帰が完了し、`PING` に `PONG` が返った |
 | 未認証・全給電断の後、LANを接続 | `TIME UNSET` からNTPで時刻を取得し、ポータルのTLS証明書を検証できた |
 | 認証済みでLANを抜き差し | 抜くと `UNKNOWN / DOWN`。戻すとボタン操作なしで `ONLINE / HTTP 204` |
 | `ONLINE` のまま操作せずに待つ | バックライトが自動消灯。消灯中もUSBの `PING` は `PONG` を返した |

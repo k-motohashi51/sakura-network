@@ -50,7 +50,7 @@ cp -X ReleaseBin/sakura-network.bin /Volumes/GR-SAKURA/sketch.bin
 
 `PING` を入力してEnterを押し、基板から `PONG` が返ることを確認します。
 
-station の Web IDE では、RESET 後に Board の Refresh で Bootloader を確認し、Build & Flash を押します。起動確認の PING は送信可能なシリアル端末で行います。
+station の Web IDE でこの版を更新する場合は、Board に Runtime と表示された状態で Build & Flash を押します。IDE が USB から `REBOOT_FIRMWARE` と改行を送り、基板が書き込みモードに移ります。初回など、基板上のファームウェアがこのコマンドに対応していない場合は、赤い RESET を押し、Refresh で Bootloader を確認してから実行します。更新後は送信可能なシリアル端末で `PING` に対して `PONG` が返ることを確認します。
 
 ### 5. 乱数の登録
 
