@@ -27,7 +27,9 @@ echo "Building sakura-network/ReleaseBin..."
 if ! "$launcher" -nosplash --launcher.suppressErrors -consolelog \
     -application org.eclipse.cdt.managedbuilder.core.headlessbuild \
     -data "$workspace" -import "$project_dir" "$build_action" sakura-network/ReleaseBin \
-    >"$log" 2>&1 || ! grep -Eq 'Build Finished\.[[:space:]]+0 errors([,[:space:]]|$)' "$log"; then
+    >"$log" 2>&1 ||
+    ! awk '/Build (Finished|Failed)\./ { ok = /Build Finished\.[[:space:]]+0 errors([,[:space:]]|$)/ }
+           END { exit !ok }' "$log"; then
     # The generated makefile may echo environment assignments during clean.
     awk '!/^[[:space:]]*[[:alpha:]_][[:alnum:]_]*=/' "$log" >&2
     exit 1
